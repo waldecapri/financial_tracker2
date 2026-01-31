@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menabung Pangkal Kaya</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #e0e0e0 0%, #c0c0c0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            width: 100%;
+            max-width: 700px;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 900;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            font-size: 42px;
+            font-weight: 900;
+            color: #1a1a1a;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .form-container {
+            background: linear-gradient(135deg, #667eea 0%, #5a67d8 100%);
+            border-radius: 40px;
+            padding: 50px 60px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        input[type="date"],
+        input[type="number"],
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 18px 25px;
+            background: #5a5a5a;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        input[type="text"] {
+            cursor: text;
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='white' d='M10.293 3.293L6 7.586 1.707 3.293A1 1 0 00.293 4.707l5 5a1 1 0 001.414 0l5-5a1 1 0 10-1.414-1.414z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 20px center;
+            padding-right: 45px;
+        }
+
+        input[type="date"]:hover,
+        input[type="number"]:hover,
+        input[type="text"]:hover,
+        select:hover {
+            background: #4a4a4a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        input[type="date"]:focus,
+        input[type="number"]:focus,
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            background: #4a4a4a;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+        }
+
+        select:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        select option {
+            background: #5a5a5a;
+            color: white;
+            padding: 10px;
+        }
+
+        /* Placeholder styling */
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Submit button */
+        .submit-btn {
+            width: 100%;
+            max-width: 400px;
+            padding: 20px 40px;
+            background: white;
+            color: #1a1a1a;
+            border: none;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            background: #f0f0f0;
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .submit-btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Status message */
+        .status-message {
+            margin-top: 25px;
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            display: none;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .status-message.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-message.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Config section (hidden by default) */
+        .config-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .config-section h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .config-section input {
+            width: 100%;
+            padding: 12px 15px;
+            background: white;
+            color: #333;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .config-section input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .config-section small {
+            color: #666;
+            font-size: 12px;
+        }
+
+        .toggle-config {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .toggle-config:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1, h2 {
+                font-size: 28px;
+            }
+
+            .form-container {
+                padding: 35px 25px;
+                border-radius: 30px;
+            }
+
+            .form-row,
+            .form-row-2 {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            input[type="date"],
+            input[type="number"],
+            input[type="text"],
+            select {
+                padding: 15px 20px;
+                font-size: 14px;
+            }
+
+            .submit-btn {
+                padding: 18px 35px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>MENABUNG PANGKAL KAYA</h1>
+        <h2>MENCATAT PANGKAL TAU</h2>
+
+        <!-- Config Section (Hidden by default) -->
+        <button class="toggle-config" onclick="toggleConfig()">⚙️ Settings</button>
+        
+        <div class="config-section" id="configSection" style="display: none;">
+            <h3>🔗 Google Apps Script Configuration</h3>
+            <input 
+                type="text" 
+                id="webAppUrl" 
+                placeholder="Paste Web App URL di sini"
+                value="">
+            <small>URL didapat setelah deploy Google Apps Script sebagai Web App</small>
+        </div>
+
+        <div class="form-container">
+            <form id="financialForm">
+                <!-- Date -->
+                <div class="form-group">
+                    <input 
+                        type="date" 
+                        id="tanggal" 
+                        required
+                        title="Pilih Tanggal">
+                </div>
+
+                <!-- Rekening, Kategori, Sub Kategori -->
+                <div class="form-row">
+                    <select id="rekening" required>
+                        <option value="">Pilih rekening</option>
+                        <option value="Mandiri">Mandiri</option>
+                        <option value="BCA">BCA</option>
+                        <option value="BNI">BNI</option>
+                        <option value="Cash on hand">Cash on hand</option>
+                    </select>
+
+                    <select id="kategori" required>
+                        <option value="">Pilih kategori</option>
+                        <option value="Pemasukan">Pemasukan</option>
+                        <option value="Pengeluaran">Pengeluaran</option>
+                    </select>
+
+                    <select id="subcategory" required disabled>
+                        <option value="">pilih sub kategori</option>
+                    </select>
+                </div>
+
+                <!-- Nominal & Catatan -->
+                <div class="form-row-2">
+                    <input 
+                        type="number" 
+                        id="nominal" 
+                        placeholder="Nominal" 
+                        required 
+                        min="0" 
+                        step="1">
+                    
+                    <input 
+                        type="text" 
+                        id="keterangan" 
+                        placeholder="Catatan (Opsional)">
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="submit-btn">AYO CATAT GUSY</button>
+            </form>
+
+            <div class="status-message" id="statusMessage"></div>
+        </div>
+    </div>
+
+    <script>
+        // Subcategories data
+        const SUBCATEGORIES = {
+            'Pemasukan': ['Gaji', 'Masak', 'Other'],
+            'Pengeluaran': ['makan', 'jajan', 'bensin', 'parkir', 'emoney', 'nabung', 'cicilan', 'invest uang', 'main sama naya', 'invest otak']
+        };
+
+        // Set default date to today
+        document.getElementById('tanggal').valueAsDate = new Date();
+
+        // Load saved Web App URL
+        const savedUrl = localStorage.getItem('webAppUrl');
+        if (savedUrl) {
+            document.getElementById('webAppUrl').value = savedUrl;
+        }
+
+        // Save URL when changed
+        document.getElementById('webAppUrl').addEventListener('change', function() {
+            localStorage.setItem('webAppUrl', this.value);
+            showStatus('✅ URL tersimpan!', 'success');
+        });
+
+        // Toggle config section
+        function toggleConfig() {
+            const configSection = document.getElementById('configSection');
+            if (configSection.style.display === 'none') {
+                configSection.style.display = 'block';
+            } else {
+                configSection.style.display = 'none';
+            }
+        }
+
+        // Handle kategori change - update subcategory options dynamically
+        document.getElementById('kategori').addEventListener('change', function() {
+            const subcategorySelect = document.getElementById('subcategory');
+            const selectedKategori = this.value;
+
+            // Clear existing options
+            subcategorySelect.innerHTML = '<option value="">pilih sub kategori</option>';
+
+            if (selectedKategori && SUBCATEGORIES[selectedKategori]) {
+                // Enable subcategory dropdown
+                subcategorySelect.disabled = false;
+                
+                // Add options based on selected kategori
+                SUBCATEGORIES[selectedKategori].forEach(sub => {
+                    const option = document.createElement('option');
+                    option.value = sub;
+                    option.textContent = sub;
+                    subcategorySelect.appendChild(option);
+                });
+            } else {
+                // Disable if no kategori selected
+                subcategorySelect.disabled = true;
+            }
+        });
+
+        // Handle form submission
+        document.getElementById('financialForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const webAppUrl = document.getElementById('webAppUrl').value.trim();
+
+            // Check if Web App URL is configured
+            if (!webAppUrl) {
+                showStatus('⚠️ Mohon isi Web App URL di Settings terlebih dahulu!', 'error');
+                document.getElementById('configSection').style.display = 'block';
+                return;
+            }
+
+            // Get form data
+            const formData = {
+                tanggal: document.getElementById('tanggal').value,
+                rekening: document.getElementById('rekening').value,
+                kategori: document.getElementById('kategori').value,
+                subcategory: document.getElementById('subcategory').value,
+                nominal: Number(document.getElementById('nominal').value),
+                keterangan: document.getElementById('keterangan').value || ''
+            };
+
+            console.log('Sending data:', formData);
+
+            // Disable submit button
+            const submitBtn = this.querySelector('.submit-btn');
+            const originalText = submitBtn.textContent;
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'NYIMPEN...';
+
+            try {
+                const response = await fetch(webAppUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData),
+                    redirect: 'follow'
+                });
+
+                const result = await response.json();
+                console.log('Response:', result);
+
+                if (result.success) {
+                    showStatus('✅ ' + result.message, 'success');
+                    
+                    // Reset form (except tanggal)
+                    document.getElementById('rekening').value = '';
+                    document.getElementById('kategori').value = '';
+                    document.getElementById('subcategory').innerHTML = '<option value="">pilih sub kategori</option>';
+                    document.getElementById('subcategory').disabled = true;
+                    document.getElementById('nominal').value = '';
+                    document.getElementById('keterangan').value = '';
+                } else {
+                    showStatus('❌ ' + result.message, 'error');
+                }
+
+            } catch (error) {
+                console.error('Error:', error);
+                showStatus('❌ Terjadi kesalahan: ' + error.message, 'error');
+            } finally {
+                // Re-enable submit button
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+            }
+        });
+
+        // Show status message
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('statusMessage');
+            statusDiv.textContent = message;
+            statusDiv.className = 'status-message ' + type;
+            statusDiv.style.display = 'block';
+
+            // Auto hide after 5 seconds
+            setTimeout(() => {
+                statusDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // Format number input on blur
+        document.getElementById('nominal').addEventListener('blur', function() {
+            if (this.value) {
+                this.value = Math.floor(Number(this.value));
+            }
+        });
+    </script>
+</body>
+</html>
